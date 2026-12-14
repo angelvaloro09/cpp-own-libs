@@ -55,5 +55,35 @@ int main()
     CHECK(dst[0] == 1 && dst[3] == 4 && dst[4] == 0);
     util::copy_range(src, 0, dst + 4); // n = 0 no toca nada
     CHECK(dst[4] == 0);
+
+    // merge
+    const int m1[] = {1, 3, 5, 7};
+    const int m2[] = {2, 4, 6, 8};
+    int m_dst[8] = {};
+    util::merge(m1, 4, m2, 4, m_dst);
+    for (int i = 0; i < 8; ++i)
+        CHECK(m_dst[i] == i + 1);
+
+    const int dup1[] = {1, 2, 2, 5};
+    const int dup2[] = {2, 3, 4, 5};
+    int dup_dst[8] = {};
+    util::merge(dup1, 4, dup2, 4, dup_dst);
+    int expected_dup[] = {1, 2, 2, 2, 3, 4, 5, 5};
+    for (int i = 0; i < 8; ++i)
+        CHECK(dup_dst[i] == expected_dup[i]);
+
+    // rangos vacios
+    int empty_dst[3] = {99, 99, 99};
+    util::merge(m1, 0, m2, 2, empty_dst);
+    CHECK(empty_dst[0] == 2 && empty_dst[1] == 4 && empty_dst[2] == 99);
+
+    int empty_dst2[3] = {99, 99, 99};
+    util::merge(m1, 2, m2, 0, empty_dst2);
+    CHECK(empty_dst2[0] == 1 && empty_dst2[1] == 3 && empty_dst2[2] == 99);
+
+    int untouched[1] = {42};
+    util::merge(nullptr, 0, nullptr, 0, untouched);
+    CHECK(untouched[0] == 42);
+
     return 0;
 }

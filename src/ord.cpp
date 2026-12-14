@@ -7,8 +7,6 @@ namespace ord
 
 void bubble_sort(int arr[], int tam)
 {
-    // Lo que queda desde el último intercambio ya está ordenado:
-    // la siguiente pasada solo llega hasta ahí.
     int fin = tam;
     while (fin > 1)
     {
@@ -103,6 +101,41 @@ void quick_sort(int arr[], int tam)
 void quick_sort(std::vector<int> &v)
 {
     quick_sort(v.data(), static_cast<int>(v.size()));
+}
+
+std::vector<int> merge(const int a[], int size_a, const int b[], int size_b)
+{
+    int na = (a != nullptr && size_a > 0) ? size_a : 0;
+    int nb = (b != nullptr && size_b > 0) ? size_b : 0;
+    std::vector<int> res(static_cast<std::size_t>(na) + static_cast<std::size_t>(nb));
+    if (!res.empty())
+    {
+        util::merge(a, na, b, nb, res.data());
+    }
+    return res;
+}
+
+std::vector<int> merge(const std::vector<int> &a, const std::vector<int> &b)
+{
+    return merge(a.data(), static_cast<int>(a.size()), b.data(), static_cast<int>(b.size()));
+}
+
+std::vector<int> blended_sort(int a[], int size_a, int b[], int size_b)
+{
+    if (a != nullptr && size_a > 1)
+    {
+        quick_sort(a, size_a);
+    }
+    if (b != nullptr && size_b > 1)
+    {
+        quick_sort(b, size_b);
+    }
+    return merge(a, size_a, b, size_b);
+}
+
+std::vector<int> blended_sort(std::vector<int> &a, std::vector<int> &b)
+{
+    return blended_sort(a.data(), static_cast<int>(a.size()), b.data(), static_cast<int>(b.size()));
 }
 
 } // namespace ord

@@ -74,5 +74,41 @@ int main()
         grande2[i] = static_cast<int>(i);
     ord::quick_sort(grande2);
     CHECK(std::is_sorted(grande2.begin(), grande2.end()));
+
+    // ord::merge
+    int m1[] = {1, 4, 7};
+    int m2[] = {2, 3, 8, 10};
+    CHECK(ord::merge(m1, 3, m2, 4) == (std::vector<int>{1, 2, 3, 4, 7, 8, 10}));
+    std::vector<int> vm1 = {1, 4, 7};
+    std::vector<int> vm2 = {2, 3, 8, 10};
+    CHECK(ord::merge(vm1, vm2) == (std::vector<int>{1, 2, 3, 4, 7, 8, 10}));
+    CHECK(ord::merge(vm1, std::vector<int>{}).size() == 3);
+    CHECK(ord::merge(std::vector<int>{}, std::vector<int>{}).empty());
+    CHECK(ord::merge(nullptr, 0, nullptr, 0).empty());
+
+    // ord::blended_sort (caso original de blended_sort)
+    int orig_a[] = {54, -10, 5, 1, 43, 3};
+    int orig_b[] = {-10, 3, 12, 4, 0, 8};
+    std::vector<int> blended = ord::blended_sort(orig_a, 6, orig_b, 6);
+    std::vector<int> expected_blended = {-10, -10, 0, 1, 3, 3, 4, 5, 8, 12, 43, 54};
+    CHECK(blended == expected_blended);
+    CHECK(std::is_sorted(std::begin(orig_a), std::end(orig_a)));
+    CHECK(std::is_sorted(std::begin(orig_b), std::end(orig_b)));
+
+    // sobrecarga con std::vector<int>
+    std::vector<int> v_a = {54, -10, 5, 1, 43, 3};
+    std::vector<int> v_b = {-10, 3, 12, 4, 0, 8};
+    CHECK(ord::blended_sort(v_a, v_b) == expected_blended);
+    CHECK(std::is_sorted(v_a.begin(), v_a.end()));
+    CHECK(std::is_sorted(v_b.begin(), v_b.end()));
+
+    // casos con vacios
+    std::vector<int> vacio_a;
+    std::vector<int> vacio_b;
+    CHECK(ord::blended_sort(vacio_a, vacio_b).empty());
+    std::vector<int> v_solo = {9, -2, 5};
+    CHECK(ord::blended_sort(v_solo, vacio_b) == (std::vector<int>{-2, 5, 9}));
+    CHECK(ord::blended_sort(vacio_a, v_solo) == (std::vector<int>{-2, 5, 9}));
+
     return 0;
 }

@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.16)
-project(cppownlibs VERSION 4.0.0 LANGUAGES CXX)
+project(cppownlibs VERSION 4.1.0 LANGUAGES CXX)
+
+# compile_commands.json para que el editor (clangd) encuentre los includes.
+if(PROJECT_IS_TOP_LEVEL)
+    set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+endif()
 
 option(CPPOWNLIBS_BUILD_TESTS "Compilar tests" ${PROJECT_IS_TOP_LEVEL})
 

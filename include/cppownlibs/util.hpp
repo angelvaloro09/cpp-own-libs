@@ -25,6 +25,10 @@ void append_int(std::string &s, int n);
 // Copia `n` enteros de `source` a `dest`. Los rangos no deben solaparse.
 void copy_range(const int *source, int n, int *dest);
 
+// Mezcla dos secuencias ordenadas de enteros en `dest`. `dest` debe tener capacidad
+// para `size_a + size_b`. Los rangos no deben solaparse con `dest`.
+void merge(const int *a, int size_a, const int *b, int size_b, int *dest);
+
 } // namespace util
 
 // Definiciones de las funciones inline (separadas para mantener este header solo con declaraciones).

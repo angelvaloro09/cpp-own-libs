@@ -42,15 +42,23 @@ void print_array(const std::vector<int> &v)
     print_array(v.data(), static_cast<int>(v.size()));
 }
 
-std::vector<int> operator+(const std::vector<int> &a, const std::vector<int> &b)
+std::vector<int> concat(const int a[], int na, const int b[], int nb)
 {
     // Una sola asignación con el tamaño final, luego se copia cada rango.
-    const int na = static_cast<int>(a.size());
-    const int nb = static_cast<int>(b.size());
-    std::vector<int> res(a.size() + b.size());
-    util::copy_range(a.data(), na, res.data());
-    util::copy_range(b.data(), nb, res.data() + na);
+    std::vector<int> res(static_cast<std::size_t>(na) + static_cast<std::size_t>(nb));
+    util::copy_range(a, na, res.data());
+    util::copy_range(b, nb, res.data() + na);
     return res;
+}
+
+std::vector<int> concat(const std::vector<int> &a, const std::vector<int> &b)
+{
+    return concat(a.data(), static_cast<int>(a.size()), b.data(), static_cast<int>(b.size()));
+}
+
+std::vector<int> operator+(const std::vector<int> &a, const std::vector<int> &b)
+{
+    return concat(a, b);
 }
 
 } // namespace arr
